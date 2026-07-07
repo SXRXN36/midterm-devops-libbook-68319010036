@@ -1,0 +1,43 @@
+services:
+
+  db:
+    image: postgres:15-alpine
+    container_name: libbook-db-prod
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: libbook
+    volumes:
+      - postgres_prod_data:/var/lib/postgresql/data
+
+
+  backend:
+    image: sxrxn36/libbook-api:v1.0.0
+    container_name: libbook-backend-prod
+    restart: always
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      PORT: 3000
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: libbook
+
+
+  frontend:
+    image: sxrxn36/libbook-web:v1.0.0
+    container_name: libbook-frontend-prod
+    restart: always
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+
+volumes:
+  postgres_prod_data:
