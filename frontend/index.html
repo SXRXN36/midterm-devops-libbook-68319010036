@@ -1,10 +1,328 @@
 <!DOCTYPE html>
-<html>
+<html lang="th">
 <head>
-    <title>LibBook</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LibBook | Library Management System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, sans-serif;
+        }
+
+        body {
+            background: #f5f7fb;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #4f46e5, #7c3aed);
+            color: white;
+            padding: 25px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 32px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 16px;
+        }
+
+        .hero {
+            padding: 50px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+            color: #4f46e5;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #666;
+        }
+
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+
+        .card {
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+            text-align:center;
+        }
+
+        .card h3 {
+            color:#4f46e5;
+            margin-bottom:10px;
+        }
+
+
+        table {
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 5px 20px rgba(0,0,0,0.1);
+            margin-bottom:50px;
+        }
+
+
+        th {
+            background:#4f46e5;
+            color:white;
+            padding:15px;
+        }
+
+
+        td {
+            padding:15px;
+            text-align:center;
+            border-bottom:1px solid #eee;
+        }
+
+
+        .status {
+            background:#dcfce7;
+            color:#166534;
+            padding:6px 12px;
+            border-radius:20px;
+            font-size:14px;
+        }
+
+
+        button {
+            background:#4f46e5;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            border-radius:8px;
+            cursor:pointer;
+            margin-top:20px;
+        }
+
+
+        button:hover {
+            background:#3730a3;
+        }
+
+
+        footer {
+            background:#111827;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+
+        @media(max-width:600px){
+
+            header{
+                flex-direction:column;
+                gap:15px;
+            }
+
+            .hero h2{
+                font-size:28px;
+            }
+
+        }
+
+    </style>
+
 </head>
+
+
 <body>
-    <h1>LibBook Frontend</h1>
-    <p>Library Management System</p>
+
+
+<header>
+
+    <h1>📚 LibBook</h1>
+
+    <nav>
+        <a href="#">หน้าแรก</a>
+        <a href="#">หนังสือ</a>
+        <a href="#">เข้าสู่ระบบ</a>
+    </nav>
+
+</header>
+
+
+
+<section class="hero">
+
+    <h2>Library Management System</h2>
+
+    <p>
+        ระบบจัดการห้องสมุดออนไลน์
+        ค้นหา ยืม และจัดการข้อมูลหนังสือได้ง่าย
+    </p>
+
+    <button>
+        เริ่มใช้งาน
+    </button>
+
+</section>
+
+
+
+<div class="container">
+
+
+<div class="cards">
+
+    <div class="card">
+        <h3>📖 หนังสือทั้งหมด</h3>
+        <h2>120</h2>
+        <p>รายการหนังสือในระบบ</p>
+    </div>
+
+
+    <div class="card">
+        <h3>👥 สมาชิก</h3>
+        <h2>50</h2>
+        <p>ผู้ใช้งานระบบ</p>
+    </div>
+
+
+    <div class="card">
+        <h3>✅ พร้อมให้ยืม</h3>
+        <h2>98</h2>
+        <p>หนังสือที่พร้อมใช้งาน</p>
+    </div>
+
+
+</div>
+
+
+
+<h2 style="margin-bottom:20px;">
+    รายการหนังสือ
+</h2>
+
+
+<table>
+
+<tr>
+    <th>ID</th>
+    <th>ISBN</th>
+    <th>ชื่อหนังสือ</th>
+    <th>ผู้แต่ง</th>
+    <th>หมวดหมู่</th>
+    <th>สถานะ</th>
+</tr>
+
+
+<tr>
+
+<td>1</td>
+
+<td>
+9786161234567
+</td>
+
+<td>
+Node.js Programming
+</td>
+
+<td>
+Sirinphon
+</td>
+
+
+<td>
+Programming
+</td>
+
+
+<td>
+<span class="status">
+พร้อมให้ยืม
+</span>
+</td>
+
+
+</tr>
+
+
+
+<tr>
+
+<td>2</td>
+
+<td>
+9786169876543
+</td>
+
+<td>
+Docker Fundamentals
+</td>
+
+<td>
+DevOps Team
+</td>
+
+
+<td>
+DevOps
+</td>
+
+
+<td>
+<span class="status">
+พร้อมให้ยืม
+</span>
+</td>
+
+
+</tr>
+
+
+</table>
+
+
+</div>
+
+
+
+<footer>
+
+<p>
+© 2026 LibBook System | DevOps Project
+</p>
+
+</footer>
+
+
+
 </body>
 </html>
